@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjali Arakka - Interactive Resume v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafaf9;
+            color: #292524;
+        }
+       .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+       .interactive-btn.active {
+            background-color: #f0fdf4;
+            border-left-color: #14b8a6;
+            font-weight: 600;
+        }
+       .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 2026 ATS OPTIMIZED PRINT ENGINE --- */
+        @media print {
+            body { background-color: white!important; font-size: 11pt; }
+           .no-print { display: none!important; }
+           .print-only { display: block!important; }
+
+            /* Remove shadows for clean PDF vectors */
+           .shadow-sm,.border { box-shadow: none!important; border-color: #e5e7eb!important; }
+
+            /* High-Fidelity Chart Rendering */
+            * { -webkit-print-color-adjust: exact!important; print-color-adjust: exact!important; }
+
+            /* Force Experience into a Linear List for 2026 AI Parsers */
+            #experience-nav { display: none!important; }
+            #experience-display { width: 100%!important; border: none!important; padding: 0!important; }
+            #experience-print-list { display: block!important; }
+
+            main { padding-top: 0!important; max-width: 100%!important; }
+            header { margin-bottom: 2rem!important; border-bottom: 2px solid #f3f4f6!important; padding-bottom: 1rem!important; }
+           .grid { display: block!important; }
+           .chart-container { max-height: 250px!important; margin-bottom: 2rem; page-break-inside: avoid; }
+
+            h2, h3 { color: #111827!important; border-bottom: 1px solid #f3f4f6; margin-bottom: 0.5rem; padding-bottom: 0.25rem; }
+            li { margin-bottom: 0.5rem; }
+        }
+
+       .print-only { display: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-12">
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+
+    <header class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="flex-1">
+            <h1 class="text-4xl font-bold text-stone-900 tracking-tight">Anjali Arakka</h1>
+            <p class="text-xl text-teal-600 mt-2 font-medium">Senior Technical Consultant | Application Developer</p>
+            <p class="text-stone-500 mt-3 max-w-2xl leading-relaxed">
+                Thoughtworks Consultant with 3+ years of experience delivering cloud-native architectures. Specializing in high-integrity engineering practices, TDD, and cross-functional team orchestration.
+            </p>
+        </div>
+
+        <div class="flex flex-col gap-3 min-w-[240px]">
+            <button onclick="window.print()" class="no-print w-full flex items-center justify-center gap-3 bg-stone-900 text-white px-6 py-4 rounded-xl font-bold hover:bg-teal-700 transition-all shadow-lg active:scale-95">
+                <span class="text-xl">📄</span> SAVE AS PDF
+            </button>
+
+            <div class="flex items-center gap-3 text-stone-600 bg-stone-50 p-3 rounded-lg border border-stone-100">
+                <span class="text-xl">📅</span>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Availability</p>
+                    <p class="font-medium text-sm">2026 Q3 Pipeline</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="mb-8 no-print">
+        <h2 class="text-2xl font-bold text-stone-800 mb-2">Technical Engagement History</h2>
+        <p class="text-stone-500 mb-6 font-medium italic">"Architecture is a social act. Select a role below to view systemic impact."</p>
+
+        <div class="flex flex-col lg:flex-row gap-6">
+            <div class="w-full lg:w-1/3 flex flex-col gap-3" id="experience-nav"></div>
+            <div class="w-full lg:w-2/3 bg-white rounded-2xl shadow-sm border border-stone-200 p-8 min-h-[420px]" id="experience-display"></div>
+        </div>
+    </section>
+
+    <section id="experience-print-list" class="print-only mb-8">
+        <h2 class="text-2xl font-bold text-stone-800 mb-6">Professional Experience</h2>
+        <div id="print-items-container"></div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+            <h3 class="text-xl font-bold text-stone-800 mb-1">Skill Proficiency Radar</h3>
+            <p class="text-sm text-stone-500 mb-6">Benchmarked against elite Thoughtworks University standards.</p>
+            <div class="chart-container">
+                <canvas id="skillsRadarChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+            <h3 class="text-xl font-bold text-stone-800 mb-1">Domain Distribution</h3>
+            <p class="text-sm text-stone-500 mb-6">Strategic exposure across high-complexity verticals.</p>
+            <div class="chart-container">
+                <canvas id="domainPieChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8">
+        <h3 class="text-xl font-bold text-stone-800 mb-6">Verified Technical Ecosystem</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="font-bold text-teal-700 mb-4 border-b border-stone-100 pb-2">Modern Frameworks</h4>
+                <ul class="space-y-2 text-sm text-stone-700">
+                    <li>• Angular 18+ & Micro-Frontends</li>
+                    <li>• React.js & TypeScript</li>
+                    <li>• Vue.js & Vite Ecosystem</li>
+                    <li>• Java 21+ Spring Boot 3.4</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-teal-700 mb-4 border-b border-stone-100 pb-2">Cloud & Data</h4>
+                <ul class="space-y-2 text-sm text-stone-700">
+                    <li>• AWS (Lambda, SQS, EC2, S3)</li>
+                    <li>• DynamoDB & MongoDB</li>
+                    <li>• GitHub Actions CI/CD</li>
+                    <li>• Platform Engineering (IDP)</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-teal-700 mb-4 border-b border-stone-100 pb-2">Engineering Practices</h4>
+                <ul class="space-y-2 text-sm text-stone-700">
+                    <li>• Test-Driven Development (TDD)</li>
+                    <li>• Pair & Mob Programming</li>
+                    <li>• DevSecOps (Shift-Left)</li>
+                    <li>• Core Web Vitals Optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const experienceData =,
+            tech:
+        },
+        {
+            id: 'exp2',
+            title: 'Full-Stack Frontend Developer',
+            client: 'Omnichannel Retail Leader (Germany)',
+            period: 'Mar 2023 - Aug 2024',
+            icon: '🛒',
+            overview: 'Modernized core e-commerce order-tracking applications with a focus on component reusability and scalability.',
+            impact:,
+            tech:
+        },
+        {
+            id: 'exp3',
+            title: 'Software Developer (AI Healthcare)',
+            client: 'Bahmni (EMR Solution)',
+            period: 'Jun 2022 - Jan 2023',
+            icon: '🩺',
+            overview: 'Architected innovative voice-to-consultation features for open-source EMR systems.',
+            impact:,
+            tech:
+        }
+    ];
+
+    function initApp() {
+        renderNav();
+        renderPrintList();
+        selectExperience(experienceData.id);
+        initCharts();
+    }
+
+    function renderNav() {
+        const nav = document.getElementById('experience-nav');
+        nav.innerHTML = experienceData.map((exp, i) => `
+            <button onclick="selectExperience('${exp.id}')" id="btn-${exp.id}" class="interactive-btn ${i === 0? 'active border-l-teal-500' : 'border-l-transparent'} w-full text-left p-5 rounded-2xl border border-stone-200 bg-white hover:bg-stone-50 transition-all flex items-center gap-4 shadow-sm">
+                <span class="text-3xl">${exp.icon}</span>
+                <div>
+                    <h3 class="font-bold text-stone-900 text-sm">${exp.client}</h3>
+                    <p class="text-xs text-stone-500 font-semibold uppercase tracking-tight">${exp.period}</p>
+                </div>
+            </button>
+        `).join('');
+    }
+
+    function renderPrintList() {
+        const container = document.getElementById('print-items-container');
+        container.innerHTML = experienceData.map(exp => `
+            <div class="mb-8 pb-6 border-b border-stone-100 last:border-0">
+                <div class="flex justify-between items-baseline mb-3">
+                    <h3 class="font-bold text-stone-900 text-xl">${exp.client}</h3>
+                    <span class="text-stone-600 text-sm font-bold">${exp.period}</span>
+                </div>
+                <p class="font-bold text-teal-800 text-sm mb-2">${exp.title}</p>
+                <ul class="list-disc ml-5 text-stone-700 text-sm space-y-2">
+                    ${exp.impact.map(i => `<li>${i}</li>`).join('')}
+                </ul>
+                <p class="mt-4 text-xs font-bold uppercase tracking-widest text-stone-400">Stack: ${exp.tech.join(' • ')}</p>
+            </div>
+        `).join('');
+    }
+
+    function selectExperience(id) {
+        document.querySelectorAll('.interactive-btn').forEach(btn => {
+            btn.classList.remove('active', 'border-l-teal-500');
+            btn.classList.add('border-l-transparent');
+        });
+        const btn = document.getElementById(`btn-${id}`);
+        btn.classList.add('active', 'border-l-teal-500');
+
+        const data = experienceData.find(e => e.id === id);
+        const display = document.getElementById('experience-display');
+        display.innerHTML = `
+            <div class="fade-in">
+                <div class="mb-6">
+                    <span class="text-teal-500 font-black text-xs uppercase tracking-[0.2em]">${data.period}</span>
+                    <h2 class="text-3xl font-black text-stone-900 mt-1">${data.client}</h2>
+                    <p class="text-stone-500 font-bold text-lg">${data.title}</p>
+                </div>
+                <p class="text-stone-600 mb-8 italic leading-relaxed text-lg font-medium border-l-4 border-stone-100 pl-4">"${data.overview}"</p>
+                <h4 class="font-black text-xs uppercase tracking-widest text-stone-400 mb-4">Strategic Impact</h4>
+                <ul class="space-y-4 mb-10">
+                    ${data.impact.map(i => `<li class="flex items-start gap-4"><span class="w-6 h-6 flex-shrink-0 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center text-xs">✔</span><span class="text-stone-700 font-medium">${i}</span></li>`).join('')}
+                </ul>
+                <h4 class="font-black text-xs uppercase tracking-widest text-stone-400 mb-4">Technology Application</h4>
+                <div class="flex flex-wrap gap-2">
+                    ${data.tech.map(t => `<span class="px-4 py-2 bg-stone-900 text-stone-100 text-xs font-bold rounded-lg">${t}</span>`).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function initCharts() {
+        const radarCtx = document.getElementById('skillsRadarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels:,
+                datasets: [{
+                    data: ,
+                    backgroundColor: 'rgba(20, 184, 166, 0.15)',
+                    borderColor: '#14b8a6',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#14b8a6',
+                    pointBorderColor: '#fff',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { min: 0, max: 100, ticks: { display: false }, pointLabels: { font: { weight: 'bold', size: 11 } } } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const pieCtx = document.getElementById('domainPieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels:,
+                datasets: [{
+                    data: [7, 18, 8],
+                    backgroundColor: ['#111827', '#0d9488', '#5eead4'],
+                    borderWidth: 8,
+                    borderColor: '#ffffff',
+                    hoverOffset: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { weight: 'bold' }, padding: 25 } } }
+            }
+        });
+    }
+
+    window.onload = initApp;
+</script>
+</body>
+</html>
