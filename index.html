@@ -68,26 +68,20 @@
 <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
 
     <header class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div class="flex-1">
-            <h1 class="text-4xl font-bold text-stone-900 tracking-tight">Anjali Arakka</h1>
-            <p class="text-xl text-teal-600 mt-2 font-medium">Senior Technical Consultant | Application Developer</p>
-            <p class="text-stone-500 mt-3 max-w-2xl leading-relaxed">
-                Thoughtworks Consultant with 3+ years of experience delivering cloud-native architectures. Specializing in high-integrity engineering practices, TDD, and cross-functional team orchestration.
-            </p>
+        <div>
+            <h1 class="text-4xl font-extrabold text-slate-900">Anjali Arakka</h1>
+            <p class="text-xl text-emerald-600 font-semibold mt-1">Application Developer @ Thoughtworks</p>
+            <div class="flex flex-wrap gap-4 mt-4 text-slate-500 text-sm">
+                <span>📍 Remote / Hybrid</span>
+                <span>📧 anjaliarakka07@gmail.com</span>
+                <span>🔗 github.com/anjaliarakka</span>
+            </div>
         </div>
 
         <div class="flex flex-col gap-3 min-w-[240px]">
             <button onclick="window.print()" class="no-print w-full flex items-center justify-center gap-3 bg-stone-900 text-white px-6 py-4 rounded-xl font-bold hover:bg-teal-700 transition-all shadow-lg active:scale-95">
                 <span class="text-xl">📄</span> SAVE AS PDF
             </button>
-
-            <div class="flex items-center gap-3 text-stone-600 bg-stone-50 p-3 rounded-lg border border-stone-100">
-                <span class="text-xl">📅</span>
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Availability</p>
-                    <p class="font-medium text-sm">2026 Q3 Pipeline</p>
-                </div>
-            </div>
         </div>
     </header>
 
@@ -160,8 +154,20 @@
 </main>
 
 <script>
-    const experienceData =,
-            tech:
+    const experienceData = [
+        {
+            id: 'exp1',
+            title: 'Senior Consultant (App Dev)',
+            client: 'UK Insurance & Finance Leader',
+            period: 'Oct 2024 - Apr 2025',
+            icon: '🛡️',
+            overview: 'Optimized multi-brand digital insurance platforms, focusing on customer conversion and digital account modernization.',
+            impact: [
+                'Slashed quote-and-buy abandonment rates by resolving critical account-mismatch logic errors.',
+                'Spearheaded the inception and delivery of a multi-profile digital account architecture.',
+                'Implemented zero-downtime deployments via feature toggles and AWS CloudWatch monitoring.'
+            ],
+            tech: ['Angular', 'Spring Boot', 'AWS (SQS, S3)', 'JUnit', 'DynamoDB']
         },
         {
             id: 'exp2',
@@ -170,8 +176,12 @@
             period: 'Mar 2023 - Aug 2024',
             icon: '🛒',
             overview: 'Modernized core e-commerce order-tracking applications with a focus on component reusability and scalability.',
-            impact:,
-            tech:
+            impact: [
+                'Architected a reusable UI library in Vue.js, reducing feature turnaround time by 25%.',
+                'Maintained 99.9% uptime for production tools through proactive AWS environment support.',
+                'Pioneered automated testing workflows using Vitest and Cypress integrated with GitHub Actions.'
+            ],
+            tech: ['Vue.js', 'TypeScript', 'Vitest', 'Cypress', 'GitHub Actions']
         },
         {
             id: 'exp3',
@@ -180,15 +190,18 @@
             period: 'Jun 2022 - Jan 2023',
             icon: '🩺',
             overview: 'Architected innovative voice-to-consultation features for open-source EMR systems.',
-            impact:,
-            tech:
+            impact: [
+                'Engineered a voice-assistant consultation tool using React.js/Node.js, allowing doctors to hands-free patient record dictation.',
+                'Transitioned from Intern to Full-Time Developer within 2 months due to high-impact feature delivery.'
+            ],
+            tech: ['React.js', 'Node.js', 'TypeScript', 'TDD']
         }
     ];
 
     function initApp() {
         renderNav();
         renderPrintList();
-        selectExperience(experienceData.id);
+        selectExperience(experienceData[0].id);
         initCharts();
     }
 
@@ -257,9 +270,9 @@
         new Chart(radarCtx, {
             type: 'radar',
             data: {
-                labels:,
+                labels: ['Frontend', 'Backend', 'AWS/Cloud', 'Testing', 'Agile/TDD'],
                 datasets: [{
-                    data: ,
+                    data: [95, 80, 75, 90, 95],
                     backgroundColor: 'rgba(20, 184, 166, 0.15)',
                     borderColor: '#14b8a6',
                     borderWidth: 3,
@@ -280,7 +293,7 @@
         new Chart(pieCtx, {
             type: 'doughnut',
             data: {
-                labels:,
+                labels: ['Finance', 'Retail', 'Healthcare'],
                 datasets: [{
                     data: [7, 18, 8],
                     backgroundColor: ['#111827', '#0d9488', '#5eead4'],
